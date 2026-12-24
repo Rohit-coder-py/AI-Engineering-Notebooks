@@ -1,25 +1,21 @@
 # AI Engineer Interview Prep: Start Here
 
-Har file ek category hai. Answers ratta mat maaro, **bolke explain karo**.
-`[ ]` waali jagah apni real details bharo.
+Har file ek category hai. Answers ratta mat maaro, **bolke practice karo**. The answers are written the way you would actually say them, so change any words that don't feel natural to you.
 
-**Answer formula:** Definition (1 line) -> How/Why (2 lines) -> Example from YOUR project -> Trade-off.
+`[ ]` waali jagah apni real details bharo. Project stories and numbers must be true, because interviewers ask follow-ups.
+
+**Answer formula:** Direct answer -> how or why -> example from YOUR project -> trade-off.
+
+## Useful spoken phrases
+- **To start:** "Sure. So basically..." / "That's a good question. The way I see it..."
+- **To buy time:** "Let me think about that for a second."
+- **To give an example:** "For instance, in one of my projects..."
+- **To compare:** "The main difference is..." / "It really depends on..."
+- **When unsure:** "I haven't worked with that directly, but my understanding is..."
+- **To clarify:** "Just to make sure I understood, are you asking about...?"
+- **To finish:** "So, in short..."
 
 ## Suggested order (3 days)
 - **Day 1:** 01 Behavioral, 02 ML, 03 DL, 04 NLP, 08 Python, 09 SQL
 - **Day 2:** 05 LLM/GenAI/RAG, 06 Agents, 07 FastAPI/Docker, 10 DSA
 - **Day 3:** 11 Project Explanation, mock interview, 12 Checklist
-
-## Files
-- 01_Behavioral_Questions.md
-- 02_Machine_Learning.md
-- 03_Deep_Learning.md
-- 04_NLP.md
-- 05_LLM_GenAI_RAG.md
-- 06_Agents_LangChain_LangGraph.md
-- 07_FastAPI_Pydantic_Docker.md
-- 08_Python.md
-- 09_SQL.md
-- 10_DSA_Basics.md
-- 11_Project_Explanation.md
-- 12_Last_Night_Checklist.md

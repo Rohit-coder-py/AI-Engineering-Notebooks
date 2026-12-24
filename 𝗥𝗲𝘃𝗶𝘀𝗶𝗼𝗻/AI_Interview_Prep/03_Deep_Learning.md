@@ -1,46 +1,52 @@
 # Deep Learning
 
-**1. What is a neural network / perceptron?**
-Neurons compute weighted sum + bias, pass through activation. Layers of them learn non-linear patterns.
+**1. What is a neural network?**
+"It's made of layers of small units called neurons. Each one takes a weighted sum of its inputs, adds a bias and applies an activation function. By stacking layers, the network can learn complex patterns."
 
-**2. Forward and backpropagation?**
-Forward: input -> prediction. Loss computed. Backprop: chain rule computes gradient of loss w.r.t. each weight; optimizer updates weights.
+**2. Explain forward and backpropagation.**
+"In the forward pass, the input goes through the network and we get a prediction and a loss. In backpropagation, we use the chain rule to find how much each weight contributed to that loss. Then the optimizer updates the weights."
 
-**3. Activation functions? Why needed?**
-Without non-linearity, network = linear model. ReLU (hidden layers, fast, but dying ReLU), Sigmoid (binary output), Softmax (multi-class output), Tanh, LeakyReLU/GELU.
+**3. Why do we need activation functions?**
+"Without them, the whole network behaves like one linear model, however many layers it has. ReLU is the usual choice for hidden layers, sigmoid for binary output and softmax for multi-class output."
 
-**4. Vanishing / exploding gradient?**
-Gradients shrink/grow through many layers. Fix: ReLU, proper init (He/Xavier), batch norm, residual connections, gradient clipping, LSTM/GRU for RNNs.
+**4. What are vanishing and exploding gradients?**
+"As gradients travel back through many layers, they can become very small or very large. Then training either stops improving or becomes unstable. ReLU, good initialization, normalization and residual connections help, and gradient clipping handles exploding gradients."
 
-**5. Loss functions?**
-Regression: MSE/MAE/Huber. Binary classification: BCE. Multi-class: CrossEntropy. (Medical Insurance = regression; Fraud = binary.)
+**5. Which loss function would you use?**
+"For regression, MSE, MAE or Huber. For binary classification, binary cross-entropy. For multi-class classification, cross-entropy."
 
-**6. Optimizers: SGD vs Adam?**
-SGD: simple, may be slow/noisy. Momentum adds speed. Adam: adaptive learning rates + momentum, converges fast, default choice.
+**6. SGD vs Adam?**
+"SGD updates weights using the gradient with one learning rate. Adam adapts the step size for each parameter and uses momentum, so it usually converges faster. I'd start with Adam, though well-tuned SGD can sometimes generalise better."
 
-**7. Batch size, epoch, learning rate?**
-Epoch = one full pass over data. Batch = samples per update. LR = step size: too high diverges, too low is slow.
+**7. What are epoch, batch size and learning rate?**
+"An epoch is one full pass over the data. Batch size is how many samples we use for one update. Learning rate is the step size. Too high and training may diverge, too low and it's very slow."
 
-**8. Regularization in DL?**
-Dropout, weight decay, early stopping, data augmentation, batch norm.
+**8. How do you regularize a deep learning model?**
+"I'd use dropout, weight decay, early stopping and data augmentation."
 
 **9. Batch norm vs dropout?**
-BatchNorm normalizes layer inputs, stabilizes/speeds training. Dropout randomly disables neurons to reduce overfitting.
+"Batch normalization normalizes activations, which makes training faster and more stable. Dropout randomly switches off neurons during training, so the network doesn't depend too much on any one of them."
 
-**10. How does CNN work?**
-Convolution filters detect local features (edges -> shapes -> objects), pooling reduces size, FC layers classify. Weight sharing = fewer params. (Cats vs Dogs, Chest X-ray, Indian Food.)
+**10. How does a CNN work?**
+"A CNN slides small filters over an image to detect local features. Early layers find edges, and deeper layers find shapes and objects. Pooling reduces the size, and the final layers do the classification. Because filters are shared, it needs far fewer parameters."
 
-**11. Transfer learning?**
-Reuse a pretrained model (ResNet, MobileNet, EfficientNet), freeze early layers, fine-tune last layers. Needs less data, trains faster. (EfficientNet food classifier, Facial Emotion.)
+**11. What is transfer learning?**
+"We take a model already trained on a large dataset, like ResNet or EfficientNet, and adapt it to our task. Usually I freeze the early layers, train a new head, and then fine-tune some later layers. It works well when data is limited."
 
-**12. Why RNN fails and what do LSTM/GRU fix?**
-RNN has vanishing gradient, poor long-term memory. LSTM adds gates (forget, input, output) and cell state. GRU is simpler with 2 gates.
+**12. What problem do LSTM and GRU solve?**
+"Simple RNNs struggle to remember things from far back because of vanishing gradients. LSTM uses a cell state and three gates to decide what to keep and forget. GRU is a simpler version with two gates."
 
-**13. Why Transformers replaced RNNs?**
-Parallel processing (no sequential dependency), self-attention captures long-range relationships, scales better.
+**13. Why did Transformers replace RNNs?**
+"RNNs process one token at a time. Transformers process the sequence in parallel during training, and attention lets any token look at any other directly. So they handle long-range context better and scale much better."
 
-**14. Explain self-attention.**
-Each token creates Query, Key, Value vectors. Attention score = softmax(QK^T / sqrt(d)) applied to V. Each token decides how much to focus on other tokens. Multi-head = multiple attention views in parallel. Positional encoding adds order info.
+**14. Explain self-attention in simple words.**
+"Each word looks at the other words and decides which ones matter for understanding it. In 'the animal didn't cross the road because it was tired', attention helps connect 'it' with 'animal'. Technically, we create query, key and value vectors, compare queries with keys, apply softmax and take a weighted sum of values."
 
 **15. Encoder vs decoder?**
-Encoder reads/understands input (BERT). Decoder generates output autoregressively with masked attention (GPT). Encoder-decoder (T5, BART) for translation/summarization. (Text Summarizer project.)
+"The encoder reads and understands the input, like in BERT. The decoder generates output one token at a time, like in GPT. Models like T5 and BART use both, which suits translation and summarization."
+
+**16. What is positional encoding? (new)**
+"Attention on its own doesn't know word order. Positional information tells the model where each token is, so 'dog bites man' and 'man bites dog' are treated differently."
+
+**17. Your training loss goes down but validation loss goes up. What do you do? (new)**
+"That's a sign of overfitting. I'd use early stopping, add more data or augmentation, increase regularization or reduce the model size."
