@@ -64,9 +64,7 @@ def question_5(n):
         for k in range(n):
             print(j, k)
 
-# Your answer:
-# Complexity:
-# Reason:
+# O(n2)
 
 
 # QUESTION 6 — Medium
@@ -76,10 +74,7 @@ def question_6(n):
         while j < n:
             j *= 2
 
-# Your answer:
-# Complexity:
-# Reason:
-
+# O(logn)
 
 # QUESTION 7 — Medium
 def question_7(n):
@@ -87,9 +82,7 @@ def question_7(n):
         for j in range(i):
             print(i, j)
 
-# Your answer:
-# Complexity:
-# Reason:
+# O(n2)
 
 
 # QUESTION 8 — Medium/Hard
@@ -102,10 +95,7 @@ def question_8(n):
             for j in range(n):
                 print(i, j)
 
-# Your answer (worst case):
-# Complexity:
-# Reason:
-
+# O(n2)
 
 # QUESTION 9 — Hard
 def question_9(n):
@@ -114,10 +104,9 @@ def question_9(n):
         for j in range(n):
             print(i, j)
         i //= 2
+        
+# O(log n log)
 
-# Your answer:
-# Complexity:
-# Reason:
 
 
 # QUESTION 10 — Hard
@@ -136,6 +125,4 @@ def question_10(n):
             for c in range(n):
                 print(a, b, c)
 
-# Your answer:
-# Complexity:
-# Reason:
+# O(n3)
